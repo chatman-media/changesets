@@ -3,7 +3,6 @@ import path from "node:path";
 import * as git from "@changesets/git";
 import { silenceLogsInBlock, testdir } from "@changesets/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import * as getUntaggedPackagesModule from "../../../utils/getUntaggedPackages.ts";
 import * as npmUtils from "../../publish/npm-utils.ts";
 import { publishPlan } from "../index.ts";
 
@@ -127,7 +126,6 @@ describe("publish-plan", () => {
           name: "pkg-a",
           version: "1.0.0",
           access: "restricted",
-          registry: "https://registry.npmjs.org",
           tag: "latest",
         },
       ],
