@@ -100,9 +100,6 @@ describe("pack", () => {
       published: false,
       pkgInfo: { version: "1.0.0" },
     });
-    mockedNpmUtils.getCorrectRegistry.mockReturnValue({
-      registry: "https://registry.npmjs.org",
-    });
     mockedNpmUtils.getPublishTool.mockResolvedValue({ name: "npm" } as never);
     mockedGit.tagExists.mockResolvedValue(false);
     mockedGit.remoteTagExists.mockResolvedValue(false);
@@ -193,9 +190,6 @@ describe("pack", () => {
     ];
 
     vi.spyOn(fs, "mkdtemp").mockResolvedValue(outputDir);
-    mockedNpmUtils.getCorrectRegistry.mockReturnValue({
-      registry: "https://registry.npmjs.org",
-    });
     mockedNpmUtils.getPublishTool.mockResolvedValue({ name: "npm" } as never);
     await fs.writeFile(
       path.join(cwd, "publish-plan.json"),

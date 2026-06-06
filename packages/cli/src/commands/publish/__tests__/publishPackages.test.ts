@@ -35,12 +35,6 @@ describe("publishPackages", () => {
           version: "1.0.0",
         },
       }));
-      mockedNpmUtils.getCorrectRegistry.mockReturnValue({
-        registry: "https://registry.npmjs.org",
-      });
-      mockedNpmUtils.getPublishTool.mockResolvedValue({
-        name: "npm",
-      });
 
       mockedNpmUtils.publish.mockImplementation(async () => ({
         result: "published",
@@ -60,7 +54,6 @@ describe("publishPackages", () => {
       await publishPackages({
         releases,
         packages,
-        access: "public",
       });
       expect(mockedNpmUtils.getTokenIsRequired).not.toHaveBeenCalled();
     });

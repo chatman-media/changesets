@@ -3,6 +3,7 @@ import path from "node:path";
 import * as git from "@changesets/git";
 import { silenceLogsInBlock, testdir } from "@changesets/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import * as getUntaggedPackagesModule from "../../../utils/getUntaggedPackages.ts";
 import * as npmUtils from "../../publish/npm-utils.ts";
 import { publishPlan } from "../index.ts";
 
@@ -45,9 +46,6 @@ describe("publish-plan", () => {
       published: false,
       pkgInfo: { version: "1.0.0" },
     });
-    mockedNpmUtils.getCorrectRegistry.mockReturnValue({
-      registry: "https://registry.npmjs.org",
-    });
     mockedGit.tagExists.mockResolvedValue(false);
     mockedGit.remoteTagExists.mockResolvedValue(false);
 
@@ -60,7 +58,6 @@ describe("publish-plan", () => {
           name: "pkg-a",
           version: "1.0.0",
           access: "restricted",
-          registry: "https://registry.npmjs.org",
           tag: "latest",
         },
         {
@@ -94,9 +91,6 @@ describe("publish-plan", () => {
         versions: ["1.0.0"],
       },
     });
-    mockedNpmUtils.getCorrectRegistry.mockReturnValue({
-      registry: "https://registry.npmjs.org",
-    });
 
     const result = await publishPlan({ cwd });
 
@@ -121,9 +115,6 @@ describe("publish-plan", () => {
     mockedNpmUtils.infoAllow404.mockResolvedValue({
       published: false,
       pkgInfo: { version: "1.0.0" },
-    });
-    mockedNpmUtils.getCorrectRegistry.mockReturnValue({
-      registry: "https://registry.npmjs.org",
     });
 
     const output = "publish-plan.json";
